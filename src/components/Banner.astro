@@ -1,0 +1,27 @@
+---
+interface Props {
+    src: string;
+    alt: string;
+}
+
+const { src, alt } = Astro.props;
+---
+
+<div class="w-full max-w-5xl mx-auto mb-12 animate-in overflow-hidden rounded-3xl border border-secondary/20 shadow-2xl glass p-1">
+    <img 
+        src={src} 
+        alt={alt} 
+        class="w-full h-auto rounded-[1.4rem] block shadow-lg"
+    />
+</div>
+
+<style>
+	@keyframes fadeIn {
+		from { opacity: 0; transform: translateY(-1rem); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+
+	.animate-in {
+		animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+	}
+</style>

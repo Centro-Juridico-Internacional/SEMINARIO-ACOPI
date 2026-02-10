@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #004b4d; /* Dark Teal */
+  --color-secondary: #8dc63f; /* Lime Green */
+  --color-accent: #00796b;
+  --color-dark: #002526;
+  --color-light: #f8fafc;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Outfit", system-ui, sans-serif;
+}
+
+:root {
+  background-color: var(--color-dark);
+  color: var(--color-light);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass {
+  background: rgba(0, 75, 77, 0.4);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(141, 198, 63, 0.2);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+}
+
+.glass-card {
+  border-radius: 2rem;
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .glass-card {
+    padding: 3rem;
+  }
+}
+
+.text-shadow-sm {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.bg-mesh {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(141, 198, 63, 0.15) 0, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(0, 121, 107, 0.2) 0, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(141, 198, 63, 0.1) 0, transparent 50%);
+}
+
+/* Replaced @apply with standard CSS */
+.lime-gradient-text {
+  color: transparent;
+  background-clip: text;
+  background-image: linear-gradient(
+    to right,
+    white,
+    var(--color-secondary),
+    var(--color-secondary)
+  );
+}
