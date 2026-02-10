@@ -1,0 +1,52 @@
+---
+---
+<div class="flex gap-4 md:gap-8 justify-center my-12 animate-in" id="countdown">
+    <div class="flex flex-col items-center">
+        <div class="glass w-16 h-16 md:w-24 md:h-24 rounded-2xl flex items-center justify-center text-3xl md:text-5xl font-black text-secondary border-white/10" id="days">00</div>
+        <span class="text-[10px] md:text-xs uppercase tracking-widest mt-2 font-bold text-slate-400">Días</span>
+    </div>
+    <div class="flex flex-col items-center">
+        <div class="glass w-16 h-16 md:w-24 md:h-24 rounded-2xl flex items-center justify-center text-3xl md:text-5xl font-black text-secondary border-white/10" id="hours">00</div>
+        <span class="text-[10px] md:text-xs uppercase tracking-widest mt-2 font-bold text-slate-400">Horas</span>
+    </div>
+    <div class="flex flex-col items-center">
+        <div class="glass w-16 h-16 md:w-24 md:h-24 rounded-2xl flex items-center justify-center text-3xl md:text-5xl font-black text-secondary border-white/10" id="minutes">00</div>
+        <span class="text-[10px] md:text-xs uppercase tracking-widest mt-2 font-bold text-slate-400">Mins</span>
+    </div>
+    <div class="flex flex-col items-center">
+        <div class="glass w-16 h-16 md:w-24 md:h-24 rounded-2xl flex items-center justify-center text-3xl md:text-5xl font-black text-secondary border-white/10" id="seconds">00</div>
+        <span class="text-[10px] md:text-xs uppercase tracking-widest mt-2 font-bold text-slate-400">Segs</span>
+    </div>
+</div>
+
+<script>
+    const targetDate = new Date('2026-02-18T08:00:00').getTime();
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById('days').innerText = String(Math.max(0, days)).padStart(2, '0');
+        document.getElementById('hours').innerText = String(Math.max(0, hours)).padStart(2, '0');
+        document.getElementById('minutes').innerText = String(Math.max(0, minutes)).padStart(2, '0');
+        document.getElementById('seconds').innerText = String(Math.max(0, seconds)).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+</script>
+
+<style>
+	@keyframes fadeIn {
+		from { opacity: 0; }
+		to { opacity: 1; }
+	}
+	.animate-in {
+		animation: fadeIn 1s ease-out both;
+	}
+</style>

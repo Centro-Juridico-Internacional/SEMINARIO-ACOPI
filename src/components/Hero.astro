@@ -10,7 +10,7 @@ interface Props {
 const { date, title, subtitle, location, time } = Astro.props;
 ---
 
-<header class="text-center mb-12 animate-in w-full max-w-4xl">
+<header class="text-center mb-12 animate-in w-full max-w-4xl flex flex-col items-center">
     <!-- Tag -->
     <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-secondary/10 border border-secondary/30 text-secondary text-xs md:text-sm font-bold mb-8 backdrop-blur-sm uppercase tracking-wider">
         <span class="relative flex h-2 w-2 mr-2">
@@ -20,8 +20,8 @@ const { date, title, subtitle, location, time } = Astro.props;
         Evento Presencial
     </div>
     
-    <!-- Title -->
-    <h1 class="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight mb-8 leading-[1.1] text-shadow-sm uppercase">
+    <!-- Title - SLIGHTLY SMALLER as requested -->
+    <h1 class="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight mb-8 leading-[1.1] text-shadow-sm uppercase">
         <span class="block text-white mb-2">Contratación Laboral 2026</span>
         <span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary via-white to-secondary">
             Y Visitas del Ministerio
@@ -75,6 +75,7 @@ const { date, title, subtitle, location, time } = Astro.props;
             </div>
         </div>
     </div>
+
 </header>
 
 <style>

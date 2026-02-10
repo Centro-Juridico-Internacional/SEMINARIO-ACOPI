@@ -5,6 +5,11 @@ import Hero from '../components/Hero.astro';
 import Banner from '../components/Banner.astro';
 import RegistrationForm from '../components/RegistrationForm.astro';
 import Footer from '../components/Footer.astro';
+import Highlights from '../components/Highlights.astro';
+import Countdown from '../components/Countdown.astro';
+import ScrollIndicator from '../components/ScrollIndicator.astro';
+import Map from '../components/Map.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
 
 const eventData = {
 	title: "CONTRATACIÓN LABORAL 2026 Y VISITAS DEL MINISTERIO",
@@ -12,10 +17,33 @@ const eventData = {
 	subtitle: "¿CÓMO ESTAR LISTOS? Actualícese y prepárese para cumplir con la normativa laboral y afrontar con seguridad las visitas de inspección.",
 	location: "Fedarroz Restrepo Meta",
 	time: "08:00 AM - 12:00 PM",
-	formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfD6ueS6u-N_K1YEn9Sj3S7t6yK4Sj-V58iH-wI1j2x3E7-6A/viewform?embedded=true",
-	contactEmail: "hola@techflow.com",
+	formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe_yVF1i24x3lnwVxxVUJtDaaiNrQgTzDk_fJ4RHhqOR50oRA/viewform?embedded=true",
+	contactEmail: "comunicaciones@centrojuridicointernacional.com",
+    contactPhone: "573002183246",
 	year: "2026",
-	bannerImg: "/fondo.webp"
+	bannerImg: "/fondo.webp",
+    socialLinks: [
+        {
+            platform: 'facebook',
+            href: 'https://www.facebook.com/CentroJuridicoInternacional/',
+            icon: 'facebook'
+        },
+        {
+            platform: 'instagram',
+            href: 'https://www.instagram.com/centrojuridicointernacional/',
+            icon: 'instagram'
+        },
+        {
+            platform: 'linkedin',
+            href: 'https://www.linkedin.com/company/centro-juridico-internacional-s-a-s-/',
+            icon: 'linkedin'
+        },
+        {
+            platform: 'youtube',
+            href: 'https://www.youtube.com/@centrojuridicointernacional',
+            icon: 'youtube'
+        }
+    ]
 };
 ---
 
@@ -23,10 +51,8 @@ const eventData = {
 	<main class="relative min-h-screen overflow-x-hidden">
 		<Background />
 
-		<div class="relative z-10 max-w-7xl mx-auto px-4 py-8 md:py-16 lg:py-20 flex flex-col items-center">
+		<div class="relative z-10 max-w-7xl mx-auto px-4 py-8 md:py-16 flex flex-col items-center">
 			
-			<Banner src={eventData.bannerImg} alt={eventData.title} />
-
 			<Hero 
 				date={eventData.date}
 				title={eventData.title}
@@ -40,8 +66,26 @@ const eventData = {
 					slot="footer-extra"
 					email={eventData.contactEmail}
 					eventYear={eventData.year}
+                    socialLinks={eventData.socialLinks}
 				/>
 			</RegistrationForm>
+            
+			<Countdown />
+
+			<Highlights />
+
+            <Map locationName={eventData.location} />
+
+            <div class="mt-20 w-full flex flex-col items-center">
+                <h3 class="text-2xl font-bold text-white mb-8 opacity-50 uppercase tracking-widest">Información Oficial</h3>
+                <Banner src={eventData.bannerImg} alt={eventData.title} />
+            </div>
 		</div>
+
+        <!-- Scroll Indicator Popup -->
+        <ScrollIndicator />
+
+        <!-- WhatsApp Floating Button Component -->
+        <WhatsAppButton phoneNumber={eventData.contactPhone} />
 	</main>
 </Layout>

@@ -1,0 +1,46 @@
+---
+---
+<div 
+    id="scroll-popup"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-10 transition-all duration-1000 pointer-events-none"
+>
+    <!-- Refined, clean design without "weird" glass backgrounds -->
+    <div class="bg-secondary/90 backdrop-blur-sm px-4 py-1.5 rounded-full flex items-center gap-2 shadow-[0_0_20px_rgba(141,198,63,0.3)] border border-white/20">
+        <span class="text-[10px] font-black text-white uppercase tracking-[0.1em]">Baja para registrarte</span>
+        <div class="animate-bounce-simple">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </div>
+    </div>
+</div>
+
+<script>
+    const popup = document.getElementById('scroll-popup');
+    let hasBeenShown = false;
+    
+    // Show after 3 seconds IF the user is still at the top
+    setTimeout(() => {
+        if (window.scrollY < 50 && !hasBeenShown) {
+            popup?.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            hasBeenShown = true;
+        }
+    }, 3000);
+
+    // Hide IMMEDIATELY when scrolling starts
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 30) {
+            popup?.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+        }
+    }, { passive: true });
+</script>
+
+<style>
+    @keyframes bounce-simple {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(3px); }
+    }
+    .animate-bounce-simple {
+        animation: bounce-simple 1.2s infinite ease-in-out;
+    }
+</style>
